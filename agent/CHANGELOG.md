@@ -1,3 +1,10 @@
+## awg-keeper-agent-v0.5.7 (2026-12-04)
+
+### Build
+
+- **deps**: Bump the pip group across 3 directories with 4 updates
+- **deps**: Bump the pip group across 1 directory with 7 updates
+
 ## awg-keeper-agent-v0.5.6 (2026-11-13)
 
 ### Build
