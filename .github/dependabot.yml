@@ -1,7 +1,10 @@
 # Weekly update pull requests for every dependency the repository pins: the
-# Python requirements of both components and the tooling, the interface's npm
-# packages, the base images and the GitHub Actions. Minor and patch updates of
-# one ecosystem come as a single pull request.
+# Python requirements of both components, the packaging and the tooling, the
+# interface's npm packages, the images of the Dockerfiles (the nfpm one
+# included) and the compose files, the pre-commit hooks and the GitHub
+# Actions. Minor and patch updates of one ecosystem come as a single pull
+# request. A release is proposed only after it has been out for two weeks;
+# security updates skip the cooldown.
 version: 2
 
 updates:
@@ -9,9 +12,13 @@ updates:
     directories:
       - "/"
       - "/agent"
+      - "/agent/packaging"
       - "/web"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 20
     commit-message:
       prefix: "[build][deps]"
     groups:
@@ -22,6 +29,9 @@ updates:
     directory: "/web/ui"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 20
     commit-message:
       prefix: "[build][deps]"
     groups:
@@ -39,16 +49,50 @@ updates:
       - "/dev/stack"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 20
     commit-message:
       prefix: "[build][deps]"
     groups:
       docker:
         update-types: [minor, patch]
 
+  - package-ecosystem: docker-compose
+    directories:
+      - "/web"
+      - "/dev/stack"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 20
+    commit-message:
+      prefix: "[build][deps]"
+    groups:
+      docker-compose:
+        update-types: [minor, patch]
+
+  - package-ecosystem: pre-commit
+    directory: "/"
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 20
+    commit-message:
+      prefix: "[build][deps]"
+    groups:
+      pre-commit:
+        update-types: [minor, patch]
+
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 20
     commit-message:
       prefix: "[build][deps]"
     groups:

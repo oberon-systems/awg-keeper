@@ -1,8 +1,9 @@
 # The build context is the agent component. Only pyproject.toml,
-# requirements.txt and src/ are copied, and nothing else needs sending.
+# requirements.txt, src/ and the build pins in packaging/ are copied.
 dist/
 tests/
-packaging/
+packaging/*
+!packaging/requirements.txt
 .pytest_cache/
 __pycache__/
 *.pyc

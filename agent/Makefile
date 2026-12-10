@@ -7,7 +7,7 @@ PYTHON ?= python3
 DOCKER ?= docker
 DIST ?= dist
 ARCH ?= amd64
-NFPM_IMAGE ?= ghcr.io/goreleaser/nfpm:v2.43.0
+NFPM_IMAGE ?= $(shell awk '/^FROM/ {print $$2; exit}' packaging/Dockerfile.nfpm)
 
 # The sub-project tag is what a release is: awg-keeper-agent-v1.2.3 packages
 # 1.2.3. An untagged tree builds 0.0.0, which no repository should ever carry.

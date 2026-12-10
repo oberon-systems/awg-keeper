@@ -10,8 +10,9 @@ RUN apt-get update \
 WORKDIR /src
 COPY pyproject.toml requirements.txt ./
 COPY src ./src
+COPY packaging/requirements.txt /build-requirements.txt
 
-RUN python3 -m pip install --no-cache-dir --root-user-action=ignore --break-system-packages shiv==1.0.8 \
+RUN python3 -m pip install --no-cache-dir --root-user-action=ignore --break-system-packages -r /build-requirements.txt \
     && python3 -m shiv \
         --console-script awg-keeper-agent \
         --python "/usr/bin/env python3" \
