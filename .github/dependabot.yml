@@ -3,8 +3,8 @@
 # interface's npm packages, the images of the Dockerfiles (the nfpm one
 # included) and the compose files, the pre-commit hooks and the GitHub
 # Actions. Minor and patch updates of one ecosystem come as a single pull
-# request. A release is proposed only after it has been out for two weeks;
-# security updates skip the cooldown.
+# request, and so do its security updates. A release is proposed only after
+# it has been out for two weeks; security updates skip the cooldown.
 version: 2
 
 updates:
@@ -24,6 +24,9 @@ updates:
     groups:
       pip:
         update-types: [minor, patch]
+      pip-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: npm
     directory: "/web/ui"
@@ -37,6 +40,9 @@ updates:
     groups:
       npm:
         update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
     ignore:
       # typescript-eslint 8 peers on typescript ">=4.8.4 <6.1.0"; lift with it.
       - dependency-name: typescript
@@ -57,6 +63,9 @@ updates:
     groups:
       docker:
         update-types: [minor, patch]
+      docker-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: docker-compose
     directories:
@@ -72,6 +81,9 @@ updates:
     groups:
       docker-compose:
         update-types: [minor, patch]
+      docker-compose-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: pre-commit
     directory: "/"
@@ -85,6 +97,9 @@ updates:
     groups:
       pre-commit:
         update-types: [minor, patch]
+      pre-commit-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: github-actions
     directory: "/"
@@ -98,3 +113,6 @@ updates:
     groups:
       github-actions:
         update-types: [minor, patch]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
