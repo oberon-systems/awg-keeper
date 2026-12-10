@@ -1,2 +1,2 @@
 # Pins the nfpm image for Dependabot; agent/Makefile reads the tag from this FROM.
-FROM ghcr.io/goreleaser/nfpm:v2.43.0
+FROM ghcr.io/goreleaser/nfpm:v2.49.1
