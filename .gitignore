@@ -13,6 +13,8 @@ __pycache__/
 dist/
 .pytest_cache/
 .ruff_cache/
+# Dependencies install from requirements.txt; uv is only the build backend.
+uv.lock
 
 # Node
 node_modules/
