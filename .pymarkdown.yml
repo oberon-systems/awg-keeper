@@ -1,0 +1,9 @@
+plugins:
+  md013:
+    enabled: false  # line length - docs use long prose lines
+  md033:
+    enabled: false  # inline HTML
+  md041:
+    enabled: false  # first line need not be a top-level heading
+  md024:
+    siblings_only: true  # changelogs repeat section names under each release
