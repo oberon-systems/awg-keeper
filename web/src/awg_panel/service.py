@@ -240,7 +240,7 @@ def create_profile(
     if taken is not None:
         raise DuplicateProfile(body.name)
     if inbound is not None:
-        if not EMAIL.match(body.name):
+        if not EMAIL.fullmatch(body.name):
             raise ValueError(
                 f"{body.name!r} cannot be an Xray email tag: use letters, digits "
                 "and . _ @ + -, starting with a letter or digit"
@@ -446,7 +446,7 @@ def reissue_profile(
 
 
 def _name_for_xray(session: Session, name: str, own: XrayClient | None) -> None:
-    if not EMAIL.match(name):
+    if not EMAIL.fullmatch(name):
         raise ValueError(
             f"{name!r} cannot be an Xray email tag: use letters, digits "
             "and . _ @ + -, starting with a letter or digit"

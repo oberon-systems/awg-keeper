@@ -120,6 +120,7 @@ def test_deleting_removes_the_client_too(inbound: TestClient, stub: StubAgent) -
     [
         {"name": "nothing"},
         {"name": "has space", "xray": {"inbound_id": 1, "id": UUID}},
+        {"name": "phone\n", "xray": {"inbound_id": 1, "id": UUID}},
         {"name": "phone", "xray": {"inbound_id": 1, "id": "not-a-uuid"}},
     ],
 )

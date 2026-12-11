@@ -15,7 +15,15 @@ def test_public_key_is_accepted() -> None:
 
 @pytest.mark.parametrize(
     "value",
-    ["", "short=", KEY[:-1], KEY.replace("=", "!"), f"{KEY} --remove", "-" + KEY[1:]],
+    [
+        "",
+        "short=",
+        KEY[:-1],
+        KEY.replace("=", "!"),
+        f"{KEY} --remove",
+        "-" + KEY[1:],
+        f"{KEY}\n",
+    ],
 )
 def test_a_bad_public_key_is_refused(value: str) -> None:
     with pytest.raises(ValueError):
@@ -28,7 +36,9 @@ def test_interface_must_be_managed() -> None:
         validate.interface("awg1", ["awg0"])
 
 
-@pytest.mark.parametrize("value", ["", "-awg0", "awg 0", "a" * 16, "awg0;reboot"])
+@pytest.mark.parametrize(
+    "value", ["", "-awg0", "awg 0", "a" * 16, "awg0;reboot", "awg0\n"]
+)
 def test_a_bad_interface_is_refused(value: str) -> None:
     with pytest.raises(ValueError):
         validate.interface(value)
@@ -58,6 +68,20 @@ def test_tags_are_constrained() -> None:
     assert validate.inbound("vless-in") == "vless-in"
     assert validate.email("one@node") == "one@node"
     assert validate.flow("xtls-rprx-vision") == "xtls-rprx-vision"
-    for bad in ("-tag", "tag with space", ""):
-        with pytest.raises(ValueError):
-            validate.inbound(bad)
+    for bad in ("-tag", "tag with space", "", "tag\n"):
+        for check in (validate.inbound, validate.email, validate.flow):
+            with pytest.raises(ValueError):
+                check(bad)
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        {"jc": chr(0x663)},
+        {"h1": f"{chr(0x665)}-9", "h2": "10", "h3": "11", "h4": "12"},
+        {"i1": f"<r {chr(0x661)}{chr(0x660)}>"},
+    ],
+)
+def test_obfuscation_takes_ascii_digits_only(values: dict[str, str]) -> None:
+    with pytest.raises(ValueError):
+        validate.obfuscation(values)

@@ -23,14 +23,14 @@ FLOW = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 def public_key(value: str) -> str:
     """Accept a WireGuard public key, in the only shape awg prints one."""
-    if not PUBLIC_KEY.match(value):
+    if not PUBLIC_KEY.fullmatch(value):
         raise ValueError("not a public key: 44 base64 characters expected")
     return value
 
 
 def interface(value: str, allowed: list[str] | tuple[str, ...] = ()) -> str:
     """Accept an interface name, and only one the deployment named."""
-    if not INTERFACE.match(value):
+    if not INTERFACE.fullmatch(value):
         raise ValueError(f"not an interface name: {value!r}")
     if allowed and value not in allowed:
         raise ValueError(f"interface {value!r} is not managed by this agent")
@@ -63,21 +63,21 @@ def identity(value: str) -> str:
 
 def inbound(value: str) -> str:
     """Accept an Xray inbound tag."""
-    if not INBOUND.match(value):
+    if not INBOUND.fullmatch(value):
         raise ValueError(f"not an inbound tag: {value!r}")
     return value
 
 
 def email(value: str) -> str:
     """Accept an Xray user tag, which the API addresses a user by."""
-    if not EMAIL.match(value):
+    if not EMAIL.fullmatch(value):
         raise ValueError(f"not a user tag: {value!r}")
     return value
 
 
 def flow(value: str) -> str:
     """Accept an Xray flow name, such as xtls-rprx-vision."""
-    if not FLOW.match(value):
+    if not FLOW.fullmatch(value):
         raise ValueError(f"not a flow: {value!r}")
     return value
 
@@ -96,13 +96,13 @@ RANGES = (
 SWITCHES = ("random-trailers", "disable-cookies")
 HEADER_PROTECTION = "header-protection-key"
 OBFUSCATION = (*UINT16, *HEADERS, *SIGNATURES, HEADER_PROTECTION, *RANGES, *SWITCHES)
-SPAN = re.compile(r"^(\d+)(?:-(\d+))?$")
+SPAN = re.compile(r"^([0-9]+)(?:-([0-9]+))?$")
 # CPS tags as amneziawg-go parses them; <c> is not among them.
-SIGNATURE = re.compile(r"^(<(b 0x[0-9a-fA-F]+|r \d+|rc \d+|rd \d+|t)>)+$")
+SIGNATURE = re.compile(r"^(<(b 0x[0-9a-fA-F]+|r [0-9]+|rc [0-9]+|rd [0-9]+|t)>)+$")
 
 
 def _span(name: str, value: str, top: int) -> tuple[int, int]:
-    match = SPAN.match(value)
+    match = SPAN.fullmatch(value)
     if not match:
         raise ValueError(f"{name} is a number or an a-b range, not {value!r}")
     low, high = int(match[1]), int(match[2] or match[1])
@@ -129,7 +129,7 @@ def obfuscation(values: dict[str, str]) -> dict[str, str]:
         if name in found and found[name] not in ("on", "off"):
             raise ValueError(f"{name} is on or off")
     for name in SIGNATURES:
-        if name in found and not SIGNATURE.match(found[name]):
+        if name in found and not SIGNATURE.fullmatch(found[name]):
             raise ValueError(f"{name} is a chain of <b 0x..> <r n> <rc n> <rd n> <t>")
 
     number = {name: int(found[name]) for name in UINT16 if name in found}
@@ -150,7 +150,7 @@ def obfuscation(values: dict[str, str]) -> dict[str, str]:
             raise ValueError("h1-h4 have to be four ranges that do not overlap")
 
     if found.get(HEADER_PROTECTION):
-        if not PUBLIC_KEY.match(found[HEADER_PROTECTION]):
+        if not PUBLIC_KEY.fullmatch(found[HEADER_PROTECTION]):
             raise ValueError(f"{HEADER_PROTECTION} is 32 bytes of base64")
         if any(number.get(name, 0) < 12 for name in ("s1", "s2", "s3", "s4")):
             raise ValueError("header protection needs s1-s4 of 12 and more")
