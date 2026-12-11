@@ -4,7 +4,7 @@
 #
 # The build context is the repository root, because the fake host is built
 # here from the agent's own test fixtures.
-FROM python:3.15-slim
+FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \

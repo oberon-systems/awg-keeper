@@ -1,6 +1,6 @@
 # The interface is built by node and served by the panel: one image, one port,
 # no second web server to configure.
-FROM node:26-alpine AS ui
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS ui
 
 WORKDIR /ui
 # From the lockfile, so the image is the same one twice. The interface is a
@@ -12,7 +12,7 @@ RUN npm ci --no-audit --no-fund
 COPY ui/ ./
 RUN npm run build
 
-FROM python:3.15-slim AS runtime
+FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS runtime
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
