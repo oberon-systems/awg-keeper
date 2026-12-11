@@ -1,3 +1,15 @@
+## awg-keeper-agent-v0.5.8 (2026-12-11)
+
+### Bug Fixes
+
+- **validate**: reject trailing newlines and non-ASCII digits
+
+### Build
+
+- **deps**: pin every base image by digest
+- **deps**: Bump goreleaser/nfpm
+- **deps**: cover every pin with Dependabot and a two-week cooldown
+
 ## awg-keeper-agent-v0.5.7 (2026-12-04)
 
 ### Build

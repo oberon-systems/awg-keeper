@@ -2,7 +2,7 @@
 
 ## Agent
 
-sub-project tag: awg-keeper-agent-v0.5.7
+sub-project tag: awg-keeper-agent-v0.5.8
 
 - [x] code basics
   - FastAPI (HTTP)
