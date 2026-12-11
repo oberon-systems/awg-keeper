@@ -36,7 +36,7 @@ jobs:
             packager: deb
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Derive the version from the tag
         id: version
@@ -45,12 +45,12 @@ jobs:
           echo "version=${tag#awg-keeper-agent-v}" >>"$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       # One cache scope per distribution: the two images share no layers, and a
       # shared scope would have them evict each other on every run.
       - name: Build the zipapp
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: ./agent
           file: ./agent/packaging/Dockerfile.${{ matrix.distro }}
@@ -65,7 +65,7 @@ jobs:
         run: make -C agent ${{ matrix.packager }} VERSION=${{ steps.version.outputs.version }}
 
       - name: Upload the package
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: awg-keeper-agent-${{ matrix.packager }}
           path: agent/dist/*.${{ matrix.packager }}
@@ -83,14 +83,14 @@ jobs:
       # Only the packages: build-push-action uploads its build records as
       # artifacts too, unzipped, and download-artifact fails on them.
       - name: Download the packages
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: awg-keeper-agent-*
           path: dist
           merge-multiple: true
 
       - name: Publish
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           name: Agent ${{ github.ref_name }}
           tag_name: ${{ github.ref_name }}
