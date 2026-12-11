@@ -56,6 +56,17 @@ def test_repeated_failures_lock_the_account_out(client: TestClient) -> None:
     assert answer.status_code == 429
 
 
+def test_a_new_name_per_try_does_not_dodge_the_lockout(client: TestClient) -> None:
+    for attempt in range(5):
+        client.post(
+            "/api/v1/auth/login", json={"user": f"guess{attempt}", "password": "no"}
+        )
+    answer = client.post(
+        "/api/v1/auth/login", json={"user": USER, "password": PASSWORD}
+    )
+    assert answer.status_code == 429
+
+
 def test_a_source_outside_the_subnets_is_refused(
     settings: Settings,
     node: None,
@@ -71,8 +82,8 @@ def test_a_source_outside_the_subnets_is_refused(
 
 
 @pytest.fixture(autouse=True)
-def _reset_lockout() -> None:
+def _reset_lockout(monkeypatch: pytest.MonkeyPatch) -> None:
     """Clear the lockout counter, which is process-wide, before each test."""
     from awg_panel import auth
 
-    auth._failures.clear()
+    monkeypatch.setattr(auth, "_lockout", auth._Lockout())

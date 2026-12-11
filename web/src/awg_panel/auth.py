@@ -9,6 +9,7 @@ from __future__ import annotations
 import logging
 import secrets
 import time
+from dataclasses import dataclass
 from ipaddress import ip_address
 
 from argon2 import PasswordHasher
@@ -26,9 +27,17 @@ CSRF_HEADER = "X-CSRF-Token"
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 
 _hasher = PasswordHasher()
-# username -> (failures, locked until). One account and one process, so a dict
-# is the whole of the lockout state.
-_failures: dict[str, tuple[int, float]] = {}
+
+
+@dataclass
+class _Lockout:
+    failures: int = 0
+    until: float = 0.0
+
+
+# One account, so every failure counts against it whatever name was typed: keyed
+# by name, the state grew with each name tried and a new name dodged the lockout.
+_lockout = _Lockout()
 
 
 def settings_of(request: Request) -> Settings:
@@ -41,16 +50,15 @@ def hash_password(password: str) -> str:
     return _hasher.hash(password)
 
 
-def _locked(settings: Settings, user: str) -> float:
-    failures, until = _failures.get(user, (0, 0.0))
-    if failures >= settings.login_attempts and until > time.time():
-        return until
+def _locked(settings: Settings) -> float:
+    if _lockout.failures >= settings.login_attempts and _lockout.until > time.time():
+        return _lockout.until
     return 0.0
 
 
 def authenticate(settings: Settings, user: str, password: str) -> None:
     """Check the credentials, or raise. Counts failures and locks out."""
-    until = _locked(settings, user)
+    until = _locked(settings)
     if until:
         raise HTTPException(429, f"locked out for {int(until - time.time())}s")
 
@@ -64,12 +72,12 @@ def authenticate(settings: Settings, user: str, password: str) -> None:
         matched = False
 
     if not matched:
-        failures, _ = _failures.get(user, (0, 0.0))
-        _failures[user] = (failures + 1, time.time() + settings.lockout_seconds)
+        _lockout.failures += 1
+        _lockout.until = time.time() + settings.lockout_seconds
         LOG.warning("failed login for %r", user)
         raise HTTPException(401, "bad credentials")
 
-    _failures.pop(user, None)
+    _lockout.failures, _lockout.until = 0, 0.0
 
 
 def _serializer(settings: Settings) -> URLSafeTimedSerializer:
