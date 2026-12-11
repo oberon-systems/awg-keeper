@@ -31,6 +31,13 @@ def test_the_healthcheck_is_logged(
     assert lines[-1].endswith(f"from {SOURCE[0]}")
 
 
+def test_a_request_id_from_outside_is_not_taken(client: TestClient) -> None:
+    answer = client.get("/api/v1/ping", headers={"X-Request-Id": "forged"})
+    current = answer.headers["X-Request-Id"]
+    assert len(current) == 32
+    assert set(current) <= set("0123456789abcdef")
+
+
 def test_signing_in_logs_no_secret(
     signed_in: TestClient,
     caplog: pytest.LogCaptureFixture,

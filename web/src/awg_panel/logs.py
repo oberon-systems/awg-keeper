@@ -50,7 +50,8 @@ async def request_id(
     call_next: Callable[[Request], Awaitable[Response]],
 ) -> Response:
     """Mint a request id for the call, echo it back, and log the call."""
-    current = request.headers.get(HEADER, "").strip() or uuid.uuid4().hex
+    # The panel is the edge: an id sent from outside is not taken, nor handed on.
+    current = uuid.uuid4().hex
     token = REQUEST_ID.set(current)
     started = time.monotonic()
     status = 500
