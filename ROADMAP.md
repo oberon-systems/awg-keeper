@@ -30,7 +30,7 @@ sub-project tag: awg-keeper-agent-v0.5.7
 
 ## web / panel
 
-sub-project tag: awg-keeper-web-v0.7.7
+sub-project tag: awg-keeper-web-v0.7.8
 
 - [x] code basics
   - FastAPI (HTTP)

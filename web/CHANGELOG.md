@@ -1,3 +1,18 @@
+## awg-keeper-web-v0.7.8 (2026-12-11)
+
+### Bug Fixes
+
+- **web**: keep the typed user name out of the failed login log
+- **web**: mint the request id instead of taking the client's
+- **web**: count failed sign-ins against the one account
+- **validate**: reject trailing newlines and non-ASCII digits
+
+### Build
+
+- **deps**: pin every base image by digest
+- **deps**: Bump minimatch from 11.0.9 to 11.0.12 in /web/ui
+- **deps**: Bump cross-spawn from 7.0.6 to 7.1.2 in /web/ui
+
 ## awg-keeper-web-v0.7.7 (2026-12-04)
 
 ### Build
