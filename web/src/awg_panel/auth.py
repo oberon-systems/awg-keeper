@@ -74,7 +74,8 @@ def authenticate(settings: Settings, user: str, password: str) -> None:
     if not matched:
         _lockout.failures += 1
         _lockout.until = time.time() + settings.lockout_seconds
-        LOG.warning("failed login for %r", user)
+        # The typed name stays out of the log: it is often the password, mistyped.
+        LOG.warning("failed login, %s user name", "known" if known else "unknown")
         raise HTTPException(401, "bad credentials")
 
     _lockout.failures, _lockout.until = 0, 0.0

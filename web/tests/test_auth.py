@@ -30,6 +30,19 @@ def test_a_wrong_password_is_refused(client: TestClient) -> None:
     assert not client.cookies.get("awg_session")
 
 
+def test_a_failed_login_keeps_the_typed_name_out_of_the_log(
+    client: TestClient, caplog: pytest.LogCaptureFixture
+) -> None:
+    client.post("/api/v1/auth/login", json={"user": "hunter2-typo", "password": "no"})
+    client.post("/api/v1/auth/login", json={"user": USER, "password": "no"})
+    assert "hunter2-typo" not in caplog.text
+    messages = [r.getMessage() for r in caplog.records if r.name == "awg_panel.auth"]
+    assert messages == [
+        "failed login, unknown user name",
+        "failed login, known user name",
+    ]
+
+
 def test_no_session_is_401(client: TestClient) -> None:
     assert client.get("/api/v1/profiles").status_code == 401
 
