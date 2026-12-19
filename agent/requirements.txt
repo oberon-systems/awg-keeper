@@ -1,7 +1,7 @@
 # Runtime dependencies of the agent. Pinned: the artifact is an rpm and a deb
 # built in two different containers, and an unpinned rebuild would ship two
 # different services under one version.
-fastapi==0.165.0
+fastapi==0.165.1
 pydantic==2.14.4
-pydantic-settings==2.16.3
+pydantic-settings==2.16.4
 uvicorn==0.55.0
