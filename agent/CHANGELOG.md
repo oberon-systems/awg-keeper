@@ -1,3 +1,10 @@
+## awg-keeper-agent-v0.5.9 (2026-12-28)
+
+### Build
+
+- **deps**: Bump the pip group across 1 directory with 4 updates
+- **deps**: Bump goreleaser/nfpm
+
 ## awg-keeper-agent-v0.5.8 (2026-12-11)
 
 ### Bug Fixes
