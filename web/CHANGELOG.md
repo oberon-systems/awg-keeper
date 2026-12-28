@@ -1,3 +1,10 @@
+## awg-keeper-web-v0.7.9 (2026-12-28)
+
+### Build
+
+- **deps**: Bump the npm group across 1 directory with 8 updates
+- **deps**: Bump the pip group across 1 directory with 4 updates
+
 ## awg-keeper-web-v0.7.8 (2026-12-11)
 
 ### Bug Fixes
