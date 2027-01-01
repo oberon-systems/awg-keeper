@@ -1,8 +1,8 @@
 # Development tooling only. There is no package to install from this tree yet.
 commitizen==4.20.1
 mkdocs==1.6.1
-penpot-local-stack==0.1.10
+penpot-local-stack==0.1.11
 pre-commit==4.7.0
 # Kept at the rev of ruff-pre-commit in .pre-commit-config.yaml.
-ruff==0.17.7
+ruff==0.17.8
 wyld-cz==0.5.0
