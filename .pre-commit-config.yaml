@@ -56,7 +56,7 @@ repos:
       - id: ruff-format
 
   - repo: https://github.com/jackdewinter/pymarkdown
-    rev: v0.9.42
+    rev: v0.9.43
     hooks:
       - id: pymarkdown
 
